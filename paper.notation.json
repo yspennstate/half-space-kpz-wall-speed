@@ -1,0 +1,746 @@
+{
+ "labels": {
+  "n:B": [
+   "2",
+   "4",
+   "section*.22"
+  ],
+  "n:BR": [
+   "2",
+   "4",
+   "section*.21"
+  ],
+  "n:C": [
+   "4",
+   "7",
+   "section*.54"
+  ],
+  "n:Delta": [
+   "3.1",
+   "4",
+   "section*.29"
+  ],
+  "n:Dk": [
+   "3.1",
+   "5",
+   "section*.34"
+  ],
+  "n:Dop": [
+   "6",
+   "9",
+   "section*.65"
+  ],
+  "n:E": [
+   "1.1",
+   "1",
+   "section*.5"
+  ],
+  "n:E0": [
+   "3.3",
+   "6",
+   "section*.49"
+  ],
+  "n:EQ": [
+   "3.2",
+   "5",
+   "section*.39"
+  ],
+  "n:F": [
+   "1.2",
+   "1",
+   "section*.7"
+  ],
+  "n:Fchaos": [
+   "3.1",
+   "4",
+   "section*.30"
+  ],
+  "n:Gam": [
+   "3.2",
+   "6",
+   "section*.45"
+  ],
+  "n:Gs": [
+   "2",
+   "3",
+   "section*.16"
+  ],
+  "n:H": [
+   "1.1",
+   "1",
+   "section*.3"
+  ],
+  "n:HH": [
+   "1.2",
+   "2",
+   "section*.9"
+  ],
+  "n:He": [
+   "3.2",
+   "5",
+   "section*.40"
+  ],
+  "n:In": [
+   "5",
+   "9",
+   "section*.61"
+  ],
+  "n:K": [
+   "2",
+   "3",
+   "section*.15"
+  ],
+  "n:L": [
+   "5",
+   "8",
+   "section*.56"
+  ],
+  "n:Lam": [
+   "6.2",
+   "9",
+   "section*.70"
+  ],
+  "n:M": [
+   "6.2",
+   "9",
+   "section*.72"
+  ],
+  "n:Phi": [
+   "3.2",
+   "5",
+   "section*.38"
+  ],
+  "n:Q": [
+   "3.1",
+   "4",
+   "section*.25"
+  ],
+  "n:R": [
+   "4",
+   "7",
+   "section*.50"
+  ],
+  "n:S": [
+   "5",
+   "8",
+   "section*.59"
+  ],
+  "n:ST": [
+   "2",
+   "4",
+   "section*.20"
+  ],
+  "n:Sig": [
+   "3.2",
+   "5",
+   "section*.32"
+  ],
+  "n:TAB": [
+   "5",
+   "8",
+   "section*.60"
+  ],
+  "n:TP": [
+   "2",
+   "4",
+   "section*.19"
+  ],
+  "n:W": [
+   "6",
+   "9",
+   "section*.62"
+  ],
+  "n:Wt": [
+   "6.1",
+   "9",
+   "section*.67"
+  ],
+  "n:X": [
+   "4",
+   "7",
+   "section*.52"
+  ],
+  "n:Y": [
+   "6",
+   "9",
+   "section*.64"
+  ],
+  "n:Z": [
+   "1.1",
+   "1",
+   "section*.4"
+  ],
+  "n:Zm": [
+   "2",
+   "4",
+   "section*.18"
+  ],
+  "n:alpha": [
+   "3.2",
+   "5",
+   "section*.37"
+  ],
+  "n:angle": [
+   "3.2",
+   "6",
+   "section*.42"
+  ],
+  "n:b": [
+   "6.2",
+   "9",
+   "section*.71"
+  ],
+  "n:beta": [
+   "3.1",
+   "4",
+   "section*.24"
+  ],
+  "n:cn": [
+   "3.1",
+   "4",
+   "section*.31"
+  ],
+  "n:d": [
+   "6",
+   "9",
+   "section*.66"
+  ],
+  "n:delta": [
+   "6.3",
+   "10",
+   "section*.74"
+  ],
+  "n:dist": [
+   "3.2",
+   "6",
+   "section*.46"
+  ],
+  "n:ei": [
+   "3.2",
+   "5",
+   "section*.35"
+  ],
+  "n:ell": [
+   "3.1",
+   "4",
+   "section*.28"
+  ],
+  "n:ell-d": [
+   "6.2",
+   "9",
+   "section*.68"
+  ],
+  "n:eta": [
+   "6.3",
+   "10",
+   "section*.76"
+  ],
+  "n:fn": [
+   "3.2",
+   "5",
+   "section*.41"
+  ],
+  "n:h": [
+   "4",
+   "7",
+   "section*.51"
+  ],
+  "n:hat": [
+   "5",
+   "8",
+   "section*.55"
+  ],
+  "n:hp": [
+   "6.2",
+   "9",
+   "section*.69"
+  ],
+  "n:kappa": [
+   "3.2",
+   "6",
+   "section*.44"
+  ],
+  "n:lam": [
+   "3.2",
+   "6",
+   "section*.47"
+  ],
+  "n:m": [
+   "2",
+   "4",
+   "section*.17"
+  ],
+  "n:m0": [
+   "3.2",
+   "6",
+   "section*.48"
+  ],
+  "n:mu": [
+   "2",
+   "3",
+   "section*.13"
+  ],
+  "n:oP": [
+   "5",
+   "8",
+   "section*.57"
+  ],
+  "n:om": [
+   "1.4",
+   "2",
+   "section*.10"
+  ],
+  "n:p": [
+   "2",
+   "3",
+   "section*.14"
+  ],
+  "n:pN": [
+   "2",
+   "3",
+   "section*.12"
+  ],
+  "n:phi": [
+   "2",
+   "3",
+   "section*.11"
+  ],
+  "n:pi": [
+   "1.2",
+   "2",
+   "section*.8"
+  ],
+  "n:prime": [
+   "3.2",
+   "6",
+   "section*.43"
+  ],
+  "n:qN": [
+   "3.1",
+   "5",
+   "section*.33"
+  ],
+  "n:qn": [
+   "3.1",
+   "4",
+   "section*.27"
+  ],
+  "n:qq": [
+   "3.1",
+   "4",
+   "section*.23"
+  ],
+  "n:rg": [
+   "1.2",
+   "1",
+   "section*.6"
+  ],
+  "n:rho": [
+   "5",
+   "8",
+   "section*.58"
+  ],
+  "n:sup": [
+   "6.2",
+   "10",
+   "section*.73"
+  ],
+  "n:sz": [
+   "3.1",
+   "4",
+   "section*.26"
+  ],
+  "n:t0": [
+   "2",
+   "7",
+   "section*.53"
+  ],
+  "n:theta": [
+   "6.3",
+   "10",
+   "section*.75"
+  ],
+  "n:u": [
+   "1.1",
+   "1",
+   "section*.2"
+  ],
+  "n:wt": [
+   "6",
+   "9",
+   "section*.63"
+  ],
+  "n:xi": [
+   "1.1",
+   "1",
+   "section*.1"
+  ],
+  "n:zeta": [
+   "3.2",
+   "5",
+   "section*.36"
+  ],
+  "sec:facts": [
+   "2",
+   "3",
+   "section.2"
+  ],
+  "sec:intro": [
+   "1",
+   "1",
+   "section.1"
+  ],
+  "sec:neg": [
+   "3",
+   "4",
+   "section.3"
+  ],
+  "sec:order": [
+   "4",
+   "7",
+   "section.4"
+  ],
+  "sec:speed": [
+   "5",
+   "8",
+   "section.5"
+  ],
+  "sec:wedge": [
+   "6",
+   "9",
+   "section.6"
+  ]
+ },
+ "pdf": "df60f0ce6ed234dd6a92da735e8b0ab01560f0a9df8b1f295f1721a424c915e6",
+ "review": {
+  "items": {
+   "64:\\hatZ@sec:speed": {
+    "reason": "the matched solution of this row written without its time",
+    "row": 66
+   },
+   "66:\\kappa^2@sec:neg": {
+    "reason": "the square of the gradient threshold of this row",
+    "row": 52
+   },
+   "66:w_t^{(u')}@sec:wedge": {
+    "reason": "the same quantity as in this row, indices in the other order",
+    "row": 85
+   },
+   "70:C^{n+1}": {
+    "reason": "a power of the constant C listed in this row",
+    "row": 18
+   },
+   "70:C_6": {
+    "reason": "one of the finite constants listed together in this row",
+    "row": 62
+   },
+   "70:K^a_t": {
+    "reason": "the Green function of this row at the stated times or parameter",
+    "row": 19
+   },
+   "70:K^u_t": {
+    "reason": "the Green function of this row at the stated times or parameter",
+    "row": 19
+   },
+   "70:K_{s,s+t}": {
+    "reason": "the Green function of this row at the stated times or parameter",
+    "row": 19
+   },
+   "70:K_{t,t+1}": {
+    "reason": "the Green function of this row at the stated times or parameter",
+    "row": 19
+   },
+   "70:L^1": {
+    "reason": "the standard space of integrable functions, a mode of convergence",
+    "row": 0
+   },
+   "70:L^2": {
+    "reason": "the standard space of square integrable functions on space and time",
+    "row": 0
+   },
+   "70:\\Delta_1": {
+    "reason": "single entries of the time steps and reflection signs",
+    "row": 42
+   },
+   "70:\\Delta_{n+1}": {
+    "reason": "single entries of the time steps and reflection signs",
+    "row": 42
+   },
+   "70:\\HH_{u,\\min(u,0)}": {
+    "reason": "the stationary process of this row at the index min(u,0)",
+    "row": 10
+   },
+   "70:\\R^N": {
+    "reason": "the N fold product of the real line listed here",
+    "row": 2
+   },
+   "70:\\alpha_i^{k_i}": {
+    "reason": "a power of the integral listed in this row",
+    "row": 45
+   },
+   "70:\\beta_s": {
+    "reason": "the value at time s of the path of this row",
+    "row": 30
+   },
+   "70:\\chi_{n+1}": {
+    "reason": "single entries of the time steps and reflection signs",
+    "row": 42
+   },
+   "70:\\mathcalD_{s+k}": {
+    "reason": "the growth over one unit of time listed in this row",
+    "row": 77
+   },
+   "70:\\pN_{\\Delta_k}": {
+    "reason": "the Neumann heat kernel of this row at a time step",
+    "row": 14
+   },
+   "70:\\pi": {
+    "reason": "the number pi in the Gaussian density normalisation",
+    "row": 0
+   },
+   "70:\\pi_r": {
+    "reason": "the measure of this row taken at the index r",
+    "row": 9
+   },
+   "70:\\zeta_1": {
+    "reason": "single coordinates of the Gaussian vector of this row",
+    "row": 44
+   },
+   "70:\\zeta_N": {
+    "reason": "single coordinates of the Gaussian vector of this row",
+    "row": 44
+   },
+   "70:a^2": {
+    "reason": "square of the index a inside the growth rate",
+    "row": 6
+   },
+   "70:e^{(a+\\frac12)y}": {
+    "reason": "an exponential of quantities already listed in the table",
+    "row": 0
+   },
+   "70:e^{-(x+y)^2/(2t)}": {
+    "reason": "the Gaussian factor of the density listed in this row",
+    "row": 13
+   },
+   "70:e^{-\\delta}": {
+    "reason": "exponential of minus the gap size of this row",
+    "row": 86
+   },
+   "70:e^{-\\lambda^2/2}": {
+    "reason": "a Gaussian tail in the deviation level of this row",
+    "row": 56
+   },
+   "70:e^{-\\mu\\ell_t}": {
+    "reason": "exponential of the path local time listed in this row",
+    "row": 35
+   },
+   "70:e^{-\\mu\\ell}": {
+    "reason": "exponential of the local time with the Robin coefficient",
+    "row": 17
+   },
+   "70:e^{-t^2/8}": {
+    "reason": "the square of the time listed in this row",
+    "row": 4
+   },
+   "70:e^{B(y)+uy}": {
+    "reason": "exponential of the Brownian initial data of this row",
+    "row": 28
+   },
+   "70:e^{F_a(y)}": {
+    "reason": "exponential of the stationary profile parts listed in this row",
+    "row": 8
+   },
+   "70:e^{F_a}": {
+    "reason": "exponential of the stationary profile parts listed in this row",
+    "row": 8
+   },
+   "70:e^{V(y)+ay}": {
+    "reason": "exponential of the stationary profile parts listed in this row",
+    "row": 8
+   },
+   "70:e^{Y_t(y)}": {
+    "reason": "exponential of the stationary evolution profile of this row",
+    "row": 76
+   },
+   "70:e^{\\alpha\\cdot\\alpha'}": {
+    "reason": "exponential of the product with the independent copy of this row",
+    "row": 51
+   },
+   "70:h_1": {
+    "reason": "the listed height taken at time one, no new symbol",
+    "row": 0
+   },
+   "70:h_n": {
+    "reason": "the height at the wall of this row at another time",
+    "row": 60
+   },
+   "70:h_s": {
+    "reason": "the height at the wall of this row at another time",
+    "row": 60
+   },
+   "70:h_{s+t}": {
+    "reason": "the height at the wall of this row at another time",
+    "row": 60
+   },
+   "70:h_{t+1}": {
+    "reason": "the height at the wall of this row at another time",
+    "row": 60
+   },
+   "70:k_1": {
+    "reason": "single components of the multi-index k of this row",
+    "row": 33
+   },
+   "70:k_N": {
+    "reason": "single components of the multi-index k of this row",
+    "row": 33
+   },
+   "70:p": {
+    "reason": "the heat kernel of this row, without its time index or at another parameter",
+    "row": 16
+   },
+   "70:p^a_t": {
+    "reason": "the heat kernel of this row, without its time index or at another parameter",
+    "row": 16
+   },
+   "70:p^u": {
+    "reason": "the heat kernel of this row, without its time index or at another parameter",
+    "row": 16
+   },
+   "70:s_1": {
+    "reason": "single entries of the times and positions along the path",
+    "row": 32
+   },
+   "70:s_n": {
+    "reason": "single entries of the times and positions along the path",
+    "row": 32
+   },
+   "70:s_{k-1}": {
+    "reason": "single entries of the times and positions along the path",
+    "row": 32
+   },
+   "70:t^2": {
+    "reason": "the square of the time listed in this row",
+    "row": 4
+   },
+   "70:t^{-1/3}": {
+    "reason": "a power of the time, with no new symbol",
+    "row": 0
+   },
+   "70:t^{3/2}": {
+    "reason": "the observation point of this row written as a power of time",
+    "row": 67
+   },
+   "70:target-row-10@n:HH": {
+    "reason": "the stationary process of this row, written with its two indices",
+    "row": 10
+   },
+   "70:target-row-17@n:p": {
+    "reason": "the local time at the wall listed in this row",
+    "row": 17
+   },
+   "70:target-row-18@n:p": {
+    "reason": "the constants and the largest time of this row",
+    "row": 18
+   },
+   "70:target-row-19@n:K": {
+    "reason": "the Green function of this row between two times",
+    "row": 19
+   },
+   "70:target-row-20@n:K": {
+    "reason": "the auxiliary times and positions listed in this row",
+    "row": 20
+   },
+   "70:target-row-32@n:sz": {
+    "reason": "the times and positions along the path of this row",
+    "row": 32
+   },
+   "70:target-row-33@n:sz": {
+    "reason": "the order and the indices listed in this row",
+    "row": 33
+   },
+   "70:target-row-39@n:Sig": {
+    "reason": "the constant listed with the two sums in this row",
+    "row": 39
+   },
+   "70:target-row-40@n:Sig": {
+    "reason": "Euler's gamma function, the symbol of this row",
+    "row": 40
+   },
+   "70:target-row-43@n:ei": {
+    "reason": "the number of basis elements listed in this row",
+    "row": 43
+   },
+   "70:target-row-44@n:zeta": {
+    "reason": "the Gaussian coordinates and vector of this row",
+    "row": 44
+   },
+   "70:target-row-46@n:Phi": {
+    "reason": "the second argument of the function in this row",
+    "row": 46
+   },
+   "70:target-row-47@n:EQ": {
+    "reason": "the expectation over two independent paths of this row",
+    "row": 47
+   },
+   "70:target-row-60@n:h": {
+    "reason": "the height at the wall listed in this row",
+    "row": 60
+   },
+   "70:target-row-62@n:C": {
+    "reason": "the last of the finite constants in this row",
+    "row": 62
+   },
+   "70:target-row-68@n:oP": {
+    "reason": "the order notation in probability listed in this row",
+    "row": 68
+   },
+   "70:target-row-85@n:sup": {
+    "reason": "the height with the changed boundary parameter of this row",
+    "row": 85
+   },
+   "70:w^{(-2\\varepsilon)}_n": {
+    "reason": "the height of this row at integer time and another boundary parameter",
+    "row": 85
+   },
+   "70:w^{(-\\varepsilon)}_n": {
+    "reason": "the height of this row at integer time and another boundary parameter",
+    "row": 85
+   },
+   "70:w^{(u)}_n": {
+    "reason": "the height of this row at integer time and another boundary parameter",
+    "row": 85
+   },
+   "70:w_n": {
+    "reason": "the point source height of this row at another time",
+    "row": 75
+   },
+   "70:w_s": {
+    "reason": "the point source height of this row at another time",
+    "row": 75
+   },
+   "70:w_{t+1}": {
+    "reason": "the point source height of this row at another time",
+    "row": 75
+   },
+   "70:z'": {
+    "reason": "a second value of the position listed in this row",
+    "row": 20
+   },
+   "70:z_1": {
+    "reason": "single entries of the times and positions along the path",
+    "row": 32
+   },
+   "70:z_n": {
+    "reason": "single entries of the times and positions along the path",
+    "row": 32
+   },
+   "70:z_{k-1}": {
+    "reason": "single entries of the times and positions along the path",
+    "row": 32
+   }
+  },
+  "source": "7f2944e9f1e10891eebc6c66ea4a7cf0a7e82a0c5891ffa05a81b97dd22714c4"
+ },
+ "source": "7f2944e9f1e10891eebc6c66ea4a7cf0a7e82a0c5891ffa05a81b97dd22714c4",
+ "version": "1.0"
+}

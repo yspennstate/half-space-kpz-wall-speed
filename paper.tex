@@ -1,0 +1,596 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,array,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\emergencystretch}{3em}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eqd}{\overset{d}{=}}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\pN}{p^{\mathrm{N}}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+% anchor for the table of notation
+\newcommand{\dfn}[1]{\leavevmode\phantomsection\label{n:#1}}
+% row of the table of notation: symbol, meaning, section, anchor
+\newcommand{\nrow}[4]{#1 & #2 & \S\ref{#3} & \hyperref[n:#4]{p.~\pageref*{n:#4}}\\}
+
+\title[Half-space KPZ: wall speed and the point source]{Wall speed and convergence to stationarity\\ for the half-space KPZ equation}
+
+\subjclass[2020]{60H15, 60K37, 82B44, 35R60}
+\keywords{KPZ equation, half-space, stochastic heat equation, Robin boundary condition, stationary measure, directed polymer}
+
+\date{December 2026}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\pagestyle{plain}
+\begin{document}
+
+\begin{abstract}
+We study the KPZ equation on the half-line with Neumann boundary condition $u\in\R$ at the wall. Barraquand and Corwin constructed a family of stationary measures for it and stated a conjecture on how these attract general initial data. First, for every member of the family we identify the growth rate of the height at the wall: started from the stationary profile with index $a\ge\max(-u,0)$, the height at time $t$ has mean exactly $(a^2/2-1/24)t$ and obeys the corresponding law of large numbers. Second, we prove that the solution started from a point source at the wall, seen from the wall, converges in law to the stationary measure of smallest index, for every $u\in\R$. The proofs use total positivity of the Green function, the stationarity theorem of Barraquand and Corwin, the estimates of Gu and Tao for Brownian initial data, and a negative moment bound for the Green function, for which we give a complete proof.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and results}\label{sec:intro}
+
+\subsection{The equation}
+\phantomsection\label{n:xi}Let $\xi$ be a space-time white noise on $\R_+\times\R_+$, where $\R_+=[0,\infty)$, and let $\N=\{1,2,\dots\}$. \phantomsection\label{n:u}We fix a \emph{boundary parameter} $u\in\R$ and consider the KPZ equation
+\phantomsection\label{n:H}
+\begin{equation}\label{eq:kpz}
+\partial_t H=\tfrac12\partial_x^2H+\tfrac12(\partial_xH)^2+\xi,\qquad \partial_xH(t,0)=u,\qquad t>0,\ x\ge0 .
+\end{equation}
+We call the point $x=0$ the \emph{wall}. As usual, $H$ is defined as $\log Z$, where $Z$ solves the stochastic heat equation
+\phantomsection\label{n:Z}
+\begin{equation}\label{eq:she}
+\partial_tZ=\tfrac12\partial_x^2Z+Z\,\xi,\qquad \partial_xZ(t,0)=\bigl(u-\tfrac12\bigr)Z(t,0),
+\end{equation}
+in the mild (It\^o) sense; see \cite[\S2.2]{GT} and \cite[\S5.1]{BC}. We use the convention of \cite{BC,GT} for the shift by $\frac12$ in the Robin coefficient. Initial data are always independent of $\xi$. \phantomsection\label{n:E}We write $\E$, $\P$ and $\Var$ for expectation, probability and variance over all the randomness, and $\eqd$ for equality in law.
+
+\subsection{Stationary measures}
+\phantomsection\label{n:rg}Set
+\[
+r=\max(-u,0),\qquad g(a)=\frac{a^2}{2}-\frac1{24}.
+\]
+\phantomsection\label{n:F}For $a\ge r$ let $U$ and $V$ be standard Brownian motions on $\R_+$ and let $G$ be a gamma random variable with shape $u+a$ and rate $1$, all independent, with $G=0$ if $u+a=0$. Define
+\begin{equation}\label{eq:Fa}
+F_a(x)=V(x)-ax+\log\Bigl(1+G\int_0^x e^{U(s)-V(s)+2as}\,ds\Bigr),\qquad x\ge0,
+\end{equation}
+\phantomsection\label{n:pi}and let $\pi_a$ be the law of $F_a$ on the space $C(\R_+)$ of continuous functions, which carries the topology of uniform convergence on compact sets. \phantomsection\label{n:HH}In the notation of \cite[Definition~1.2]{BC}, $\pi_a$ is the law of $\HH_{u,-a}$. By \cite[Theorem~1.4]{BC}, $\pi_a$ is stationary: if $Z(0,\cdot)=e^{F_a}$, then for every $t>0$ the process $x\mapsto H(t,x)-H(t,0)$ has law $\pi_a$. We call $a$ the \emph{index} of $\pi_a$. When $a=-u\ge0$ the integral term is absent and $\pi_a$ is the law of Brownian motion with drift $u$. Thus for $u<0$ the measure $\pi_r$ of smallest index is Brownian motion with the negative drift $u$.
+
+A conjecture going back to Barraquand and Le Doussal \cite{BLD}, stated as \cite[Conjecture~1.5]{BC}, asserts that the measures $\pi_a$, $a\ge r$, are all the extremal stationary measures, and describes which of them should attract a given initial condition. For a point source (narrow wedge, or droplet) the prediction is the measure of smallest index $\pi_r=\HH_{u,\min(u,0)}$; this was also predicted by physical arguments in \cite[\S4.3.2]{BKL}, and for $u<0$ in \cite{BL}.
+
+\subsection{Results}
+
+\begin{theorem}[Wall speed]\label{thm:speed}
+Let $u\in\R$, let $a\ge\max(-u,0)$, and let $Z$ solve \eqref{eq:she} with $Z(0,\cdot)=e^{F_a}$, where $F_a$ is given by \eqref{eq:Fa} and is independent of $\xi$. Then for every $t>0$ the variable $H(t,0)=\log Z(t,0)$ is integrable and
+\[
+\E\,H(t,0)=g(a)\,t .
+\]
+Moreover, $H(t,0)/t\to g(a)$ in $L^1$, hence in probability, as $t\to\infty$, and $H(n,0)/n\to g(a)$ almost surely as $n\to\infty$ through $\N$.
+\end{theorem}
+
+\begin{theorem}[Point source at the wall]\label{thm:wedge}
+Let $u\in\R$, let $r=\max(-u,0)$, and let $Z$ solve \eqref{eq:she} with $Z(0,\cdot)=\delta_0$. Put $W_t(x)=\log\bigl(Z(t,x)/Z(t,0)\bigr)$.
+\begin{enumerate}
+\item As $t\to\infty$, $W_t$ converges in law in $C(\R_+)$ to $\pi_r=\HH_{u,\min(u,0)}$. In particular the limit is Brownian motion with drift $u$ if $u\le0$.
+\item More precisely, let $Y_0$ have law $\pi_r$ and be independent of $\xi$, and let $Y_t(x)=\log\bigl(\tilde Z(t,x)/\tilde Z(t,0)\bigr)$, where $\tilde Z$ solves \eqref{eq:she} with the same noise and $\tilde Z(0,\cdot)=e^{Y_0}$. Then $Y_t-W_t$ is non-negative and non-decreasing in $x$ on $\R_+$, and $\sup_{[0,R]}(Y_t-W_t)\to0$ in probability for every $R>0$.
+\item $\log Z(t,0)/t\to g(r)$ in $L^1$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Related work}
+For Brownian initial data with drift equal to the boundary parameter, Gu and Tao \cite{GT} computed the mean height and proved bounds on its variance; these are inputs here. When $a=|u|$, the measure $\pi_a$ is Brownian motion with drift $u$ (see \cite[Lemma~4.3]{BC} for $u\ge0$), so for this index the mean formula and the law of large numbers in Theorem~\ref{thm:speed} follow from the results of \cite{GT}; the theorem adds to them only for $a\ne|u|$. Gu and Tao record the convergence from a point source for $u<0$ as a conjecture yet to be proven \cite[Remark~1.9]{GT}. Large-time one-point limits of $\log Z(t,0)$ from a point source are given, for $u\le0$ and for positive $u$ of order $t^{-1/3}$, by Imamura, Mucciconi and Sasamoto \cite[Theorem~1.7]{IMS}; we do not use them. For fixed $u>0$, Das and Serio proved that $t^{-1/3}\bigl(\log Z(t,0)+t/24\bigr)$ is tight \cite[Theorem~1.1]{DSline}. Hence the convergence in part~(3) of Theorem~\ref{thm:wedge} was already known in probability for every $u$ (for $u<0$ after the correction described next); part~(3) adds convergence in $L^1$ and a different proof. \phantomsection\label{n:om}In the arXiv version cited, the constant $f_\omega$ printed in (1.22) for $\omega=u-\frac12<-\frac12$ would make the growth rate $-f_\omega$ increase with $u$ on $(-\infty,0)$, which Lemma~\ref{lem:mono} rules out. The centring used in the proof there, (7.55), corresponds to $f_\omega=\frac1{24}-\frac12\bigl(\omega+\frac12\bigr)^2$, so we take the printed sign to be a misprint. For the half-space log-gamma polymer, Das and Zhu showed in the bound phase that ratios of partition functions near the diagonal converge to a log-gamma random walk \cite[Theorem~1.3]{DZ}, and Das and Serio proved convergence to stationary measures in the unbound phase \cite{DSlg}. For half-space geometric last passage percolation, Das, Sorensen and Yang \cite{DSY} classified the invariant measures; at the minimal slope they also bound solutions from below by the solution started from a point source, whose convergence they prove with line ensemble estimates and exact formulas, and they state that they plan to pursue the half-space KPZ equation.
+ Away from the wall, Das, He and Tao \cite{DHT} recently proved that, for boundary parameters that are not too negative, the half-space sheet started from a narrow wedge, with both endpoints at distances from the wall much larger than $T^{2/3}$, converges to the directed landscape; their regime does not contain the points near the wall treated here.
+
+\subsection{Idea of the proofs}
+For Theorem~\ref{thm:speed} with $a\ne-u$ we compare, under the same noise, with the solution that has boundary parameter $a$ and Brownian initial data with drift $a$, whose height is understood by \cite{GT}. The comparison is made far from the wall, at $x=t^{3/2}$, where the change of boundary condition is invisible. Stationarity then brings the information back to the wall. For Theorem~\ref{thm:wedge}, total positivity shows that the profile from a point source lies below the stationary profile, and that its expected growth over one unit of time does not decrease with its age. Convexity in $u$ (for $u\ge0$) or a symmetry of the Green function (for $u<0$) shows that this expected growth tends to the stationary value $g(r)$. The two profiles must therefore merge.
+
+The negative moment bound, Proposition~\ref{prop:neg}, is stated for point sources in \cite[Lemma~2.5]{GT}, where the proof is written out for constant initial data and the changes needed for point sources are indicated. Both theorems rest on it, so we prove it for point sources, uniformly in both endpoints, by projecting the noise onto finitely many Gaussian variables and using convexity and Gaussian concentration. The use of concentration to bound negative moments follows Moreno Flores \cite{MF}, who treats the equation on the whole line through discrete polymers and traces the idea to Talagrand and to Carmona and Hu.
+
+\section{The Green function and the facts we use}\label{sec:facts}
+
+\phantomsection\label{n:phi}Let $\varphi_t(w)=(2\pi t)^{-1/2}e^{-w^2/(2t)}$ \phantomsection\label{n:pN}and let $\pN_t(x,y)=\varphi_t(x-y)+\varphi_t(x+y)$ be the Neumann heat kernel on $\R_+$. \phantomsection\label{n:mu}Put $\mu=u-\frac12$. \phantomsection\label{n:p}The heat kernel with boundary condition $\partial_xp=\mu p$ at the wall is \cite[(2.2)]{GT}
+\begin{equation}\label{eq:robin}
+p^u_t(x,y)=\pN_t(x,y)-2\mu\int_0^\infty\varphi_t(x+y+z)\,e^{-\mu z}\,dz .
+\end{equation}
+For every $\tau>0$ there are constants $0<c\le C$, depending on $u$ and $\tau$, such that
+\begin{align}
+p^u_t(x,y)&\le C\,\varphi_t(x-y),\label{eq:upper}\\
+p^u_t(x,y)&\ge c\,\pN_t(x,y),\label{eq:lower}
+\end{align}
+for all $0<t\le\tau$ and $x,y\ge0$. The upper bound is \cite[(2.3)]{GT}. For the lower bound, $p^u_t(x,y)/\pN_t(x,y)$ is the expectation of $e^{-\mu\ell}$, where $\ell$ is the local time at the wall of the reflected Brownian bridge from $y$ to $x$ over time $t$ \cite[(2.6)]{GT}. The exponential moments of $\ell$ are bounded uniformly in $t\le\tau$, $x$, $y$ \cite[Lemma~A.2]{GT}, and by the Cauchy--Schwarz inequality $1\le\E[e^{-\mu\ell}]\,\E[e^{\mu\ell}]$.
+
+\phantomsection\label{n:K}Let $K^u_{s,t}(x,y)$, $s<t$, be the Green function of \eqref{eq:she}: the solution at time $t$ and position $x$ started at time $s$ from $\delta_y$. We drop $u$ when it is fixed, and write $K_t=K_{0,t}$. It has the following properties \cite[(2.16), Proposition~2.7]{GT}.
+\begin{enumerate}
+\item[(G1)] \phantomsection\label{n:Gs}There is a version jointly continuous in $(u,s,y,t,x)$, and $\E K^u_{s,t}(x,y)=p^u_{t-s}(x,y)$.
+\item[(G2)] It has the chaos expansion obtained by iterating the mild equation, recalled in \eqref{eq:chaos} below.
+\item[(G3)] Green functions on disjoint time intervals are independent, their law is invariant under time shifts, and for $s<s'<t$ one has $K_{s,t}(x,y)=\int_0^\infty K_{s',t}(x,z)K_{s,s'}(z,y)\,dz$.
+\item[(G4)] As random fields in $(x,y)$, $K_{s,t}(x,y)$ and $K_{s,t}(y,x)$ have the same law.
+\item[(G5)] For the initial data used in this paper (a point mass, or the exponential of $F_a$ or of a Brownian motion with drift, independent of $\xi$), the mild solution from \phantomsection\label{n:m}initial data $\mathfrak m(dy)$ is $\int K_t(x,y)\,\mathfrak m(dy)$.
+\end{enumerate}
+\phantomsection\label{n:Zm}We write $Z^{\mathfrak m}_t(x)=\int_0^\infty K_t(x,y)\,\mathfrak m(dy)$.
+
+We also use the following results.
+\begin{enumerate}
+\item[(TP)] \phantomsection\label{n:TP}\emph{Total positivity} \cite[Lemma~5.1]{GT}: for $0\le x_1<x_2$ and $0\le y_1<y_2$, almost surely
+\[
+K_t(x_1,y_1)K_t(x_2,y_2)\ge K_t(x_1,y_2)K_t(x_2,y_1).
+\]
+By (G1) this holds almost surely for all such points simultaneously.
+\item[(ST)] \phantomsection\label{n:ST}\emph{Stationarity} \cite[Theorem~1.4]{BC}: from $Z(0,\cdot)=e^{F_a}$, $a\ge r$, the process $Z(t,\cdot)/Z(t,0)$ has the law of $e^{F_a}$.
+\item[(BR)] \phantomsection\label{n:BR}\emph{Matched Brownian data} (drift equal to the boundary parameter): let \phantomsection\label{n:B}$B$ be a standard Brownian motion independent of $\xi$ and let $Z(0,x)=e^{B(x)+ux}$. Then $x\mapsto\log(Z(t,x)/Z(t,0))$ has the law of $x\mapsto B(x)+ux$ \cite[(1.4)]{GT}; $\E\log Z(t,0)=g(u)\,t$ \cite[Theorem~1.4 and Proposition~1.5]{GT}; and $\Var\log Z(t,0)=o(t^2)$ as $t\to\infty$ \cite[Theorems~1.2 and~1.7, Proposition~1.5]{GT}. Moreover, almost surely $0<Z(t,x)<\infty$ for all $t,x\ge0$ \cite[(2.24)]{GT}.
+\end{enumerate}
+
+\section{Negative moments of the Green function}\label{sec:neg}
+
+\begin{proposition}\label{prop:neg}
+\phantomsection\label{n:qq}Let $u\in\R$, $\tau>0$ and $q>0$. Then
+\[
+\sup_{t\in(0,\tau]}\ \sup_{x,y\ge0}\ \E\Bigl[\Bigl(\frac{p^u_t(x,y)}{K^u_t(x,y)}\Bigr)^{q}\Bigr]<\infty .
+\]
+In particular $K^u_t(x,y)>0$ almost surely for each fixed $(t,x,y)$.
+\end{proposition}
+
+The rest of this section proves the proposition and then draws a second consequence from the same representation. Fix $t\in(0,\tau]$ and $x,y\ge0$. All constants below are independent of $t$, $x$, $y$.
+
+\subsection{The chaos expansion}
+\phantomsection\label{n:beta}Let $\beta=(\beta_s)_{0\le s\le t}$ be the path from $y$ to $x$ whose finite-dimensional densities are given by the heat kernel $p^u$, \phantomsection\label{n:Q}and let $Q$ be its law. \phantomsection\label{n:sz}That is, for $0=s_0<s_1<\dots<s_n<s_{n+1}=t$, $z_0=y$ and $z_{n+1}=x$, the density of $(\beta_{s_1},\dots,\beta_{s_n})$ at $(z_1,\dots,z_n)$ is
+\phantomsection\label{n:qn}
+\[
+q_n(s,z)=\frac{\prod_{k=1}^{n+1}p^u_{s_k-s_{k-1}}(z_{k-1},z_k)}{p^u_t(x,y)} .
+\]
+\phantomsection\label{n:ell}By the Feynman--Kac representation \cite[(2.4)--(2.6)]{GT}, $Q$ is the law of the reflected Brownian bridge from $y$ to $x$, reweighted by $e^{-\mu\ell_t}$ and normalised, where $\ell_t$ is its local time at the wall; in particular $\beta$ has continuous paths. \phantomsection\label{n:Delta}Let $\mathcal S_n=\{0<s_1<\dots<s_n<t\}$. \phantomsection\label{n:Fchaos}The expansion in (G2) reads
+\begin{equation}\label{eq:chaos}
+F:=\frac{K^u_t(x,y)}{p^u_t(x,y)}=\sum_{n\ge0}J_n,\qquad J_0=1,\quad J_n=\int_{\mathcal S_n}\int_{\R_+^n}q_n(s,z)\,\xi(ds_1\,dz_1)\cdots\xi(ds_n\,dz_n),
+\end{equation}
+\phantomsection\label{n:cn}the $J_n$ being orthogonal with $\E J_n^2=c_n:=\int_{\mathcal S_n}\int_{\R_+^n}q_n^2\,dz\,ds$, and $c_0=1$.
+
+\begin{lemma}\label{lem:cn}
+There is a constant $C_1$ such that $c_n\le C_1^{\,n+1}/\Gamma\bigl(\frac{n+1}{2}\bigr)$ for all $n\ge1$. Consequently the numbers
+\phantomsection\label{n:Sig}
+\[
+\Sigma_0=\sup\sum_{n\ge0}c_n\qquad\text{and}\qquad \Sigma_1=\sup\sum_{n\ge1}n\,c_n,
+\]
+the suprema being over $t\in(0,\tau]$ and $x,y\ge0$, are finite.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:qN}Let $q^{\mathrm N}_n$ be defined as $q_n$ with $\pN$ in place of $p^u$. By \eqref{eq:upper} and $\varphi_s(z-z')\le\pN_s(z,z')$ in the numerator, and by \eqref{eq:lower} in the denominator, $q_n\le (C^{n+1}/c)\,q^{\mathrm N}_n$. Since $q^{\mathrm N}_n(s,\cdot)$ is a probability density,
+\[
+\int_{\R_+^n}q_n^{\mathrm N}(s,z)^2\,dz\le\sup_zq^{\mathrm N}_n(s,z).
+\]
+\phantomsection\label{n:Dk}Write $\Delta_k=s_k-s_{k-1}$. Expanding each factor $\pN_{\Delta_k}(z_{k-1},z_k)$ by reflection gives
+\[
+\prod_{k=1}^{n+1}\pN_{\Delta_k}(z_{k-1},z_k)=\sum_{\chi_1,\dots,\chi_{n+1}\in\{\pm1\}}\prod_{k=1}^{n+1}\varphi_{\Delta_k}(\chi_kz_k-\chi_{k-1}z_{k-1}),\qquad\chi_0=1 .
+\]
+For fixed signs, the product on the right equals $\varphi_t(\chi_{n+1}x-y)$ times the density, at the points $\chi_kz_k$, of a Brownian bridge from $y$ to $\chi_{n+1}x$. That bridge is a Gaussian Markov chain whose $k$-th step has variance $\sigma_k^2=\Delta_k(t-s_k)/(t-s_{k-1})$, so its density is at most $\prod_{k=1}^n(2\pi\sigma_k^2)^{-1/2}$. Summing over the signs and using $\prod_{k=1}^n\sigma_k^2=t^{-1}\prod_{k=1}^{n+1}\Delta_k$ and $\varphi_t(x-y)+\varphi_t(x+y)=\pN_t(x,y)$, we get
+\[
+q^{\mathrm N}_n(s,z)\le\Bigl(\frac{2}{\pi}\Bigr)^{n/2}\Bigl(\frac{t}{\Delta_1\Delta_2\cdots\Delta_{n+1}}\Bigr)^{1/2}.
+\]
+The Dirichlet integral $\int_{\mathcal S_n}(\Delta_1\cdots\Delta_{n+1})^{-1/2}\,ds$ equals $t^{(n-1)/2}\pi^{(n+1)/2}/\Gamma(\frac{n+1}{2})$. Hence
+\[
+c_n\le\Bigl(\frac{C^{n+1}}{c}\Bigr)^2\frac{\sqrt\pi\,(2t)^{n/2}}{\Gamma(\frac{n+1}2)} .\qedhere
+\]
+\end{proof}
+
+\subsection{Finitely many Gaussian variables}
+\phantomsection\label{n:ei}Let $(e_i)_{i\ge1}$ be an orthonormal basis of $L^2((0,t)\times(0,\infty))$ consisting of bounded continuous functions, \phantomsection\label{n:zeta}and let $\zeta_i=\int e_i\,d\xi$, which are independent standard Gaussians. \phantomsection\label{n:alpha}Fix $N\ge1$, set $\zeta=(\zeta_1,\dots,\zeta_N)$, and let $\alpha=\alpha(\beta)\in\R^N$ have the coordinates $\alpha_i=\int_0^te_i(s,\beta_s)\,ds$. These are bounded. \phantomsection\label{n:Phi}Define
+\[
+\Phi_N(v)=\E_Q\exp\bigl(\alpha\cdot v-\tfrac12|\alpha|^2\bigr),\qquad v\in\R^N,
+\]
+\phantomsection\label{n:EQ}where $\E_Q$ is the expectation over $\beta$ alone.
+
+\begin{lemma}\label{lem:PhiN}
+Almost surely $\E[F\mid\zeta]=\Phi_N(\zeta)$. Moreover $\E\,\Phi_N(\zeta)=1$, $\E\,\Phi_N(\zeta)^2\le\Sigma_0$ and $\E\,|\nabla\Phi_N(\zeta)|^2\le\Sigma_1$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:He}We compare Hermite coefficients. Let $k=(k_1,\dots,k_N)$ be a multi-index with $k_1+\dots+k_N=n$, let $\mathrm{He}_k(v)=\prod_i\mathrm{He}_{k_i}(v_i)$ be the product of Hermite polynomials, and let $e^{\otimes k}$ be the corresponding tensor product of $k_1$ copies of $e_1$, $k_2$ copies of $e_2$, and so on. Then $\mathrm{He}_k(\zeta)$ is the $n$-fold Wiener integral of the symmetrisation of $e^{\otimes k}$, so only $J_n$ in \eqref{eq:chaos} correlates with it. \phantomsection\label{n:fn}Let $f_n$ be the symmetric function of $n$ space-time points which equals $q_n/n!$ when the times are ordered. Then $J_n$ is the $n$-fold Wiener integral of $f_n$, and
+\[
+\E[F\,\mathrm{He}_k(\zeta)]=n!\,\langle f_n,e^{\otimes k}\rangle=\E_Q\Bigl[\prod_{i=1}^N\alpha_i^{k_i}\Bigr],
+\]
+\phantomsection\label{n:angle}where $\langle\cdot,\cdot\rangle$ is the inner product of $L^2$ on $n$ space-time points; the second equality follows by splitting $[0,t]^n$ according to the order of the times. On the other hand, the generating function of the Hermite polynomials gives $\E[\exp(\alpha\cdot\zeta-\frac12|\alpha|^2)\,\mathrm{He}_k(\zeta)]=\prod_i\alpha_i^{k_i}$ for each fixed path, so $\E[\Phi_N(\zeta)\mathrm{He}_k(\zeta)]$ has the same value. This proves the identity, and $\E\,\Phi_N(\zeta)=1$.
+
+\phantomsection\label{n:prime}Let $\alpha'$ be built from an independent copy $\beta'$ of $\beta$. Integrating out $\zeta$ first,
+\[
+\E\,\Phi_N(\zeta)^2=\E_{Q\otimes Q}\,e^{\alpha\cdot\alpha'},\qquad \E\,|\nabla\Phi_N(\zeta)|^2=\E_{Q\otimes Q}\bigl[(\alpha\cdot\alpha')\,e^{\alpha\cdot\alpha'}\bigr].
+\]
+By the computation above, Bessel's inequality and $\|f_n\|^2=c_n/n!$,
+\[
+\E_{Q\otimes Q}(\alpha\cdot\alpha')^n=\sum_{i_1,\dots,i_n\le N}\Bigl(\E_Q[\alpha_{i_1}\cdots\alpha_{i_n}]\Bigr)^2\le (n!)^2\,\|f_n\|^2=n!\,c_n .
+\]
+Expanding the exponentials in power series gives the two bounds.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:neg}]
+\phantomsection\label{n:kappa}Let $\kappa^2=8\Sigma_0\Sigma_1$ and
+\phantomsection\label{n:Gam}
+\[
+\Gamma_N=\bigl\{v\in\R^N:\ \Phi_N(v)\ge\tfrac12,\ |\nabla\Phi_N(v)|\le\kappa\bigr\}.
+\]
+By the Paley--Zygmund inequality and Lemma~\ref{lem:PhiN}, $\P(\Phi_N(\zeta)\ge\frac12)\ge 1/(4\Sigma_0)$, while by Chebyshev's inequality $\P(|\nabla\Phi_N(\zeta)|>\kappa)\le\Sigma_1/\kappa^2=1/(8\Sigma_0)$. Hence $\P(\zeta\in\Gamma_N)\ge1/(8\Sigma_0)$, for every $N$.
+
+The function $\log\Phi_N$ is convex, being the logarithm of an average of exponentials of affine functions. For $v\in\Gamma_N$ we have $|\nabla\log\Phi_N(v)|\le2\kappa$, so for all $v'\in\R^N$,
+\[
+\log\Phi_N(v')\ge\log\Phi_N(v)+\nabla\log\Phi_N(v)\cdot(v'-v)\ge-\log2-2\kappa\,|v'-v| .
+\]
+\phantomsection\label{n:dist}Therefore $\log\Phi_N(v')\ge-\log2-2\kappa\,\dist(v',\Gamma_N)$. \phantomsection\label{n:lam}The function $\dist(\cdot,\Gamma_N)$ is $1$-Lipschitz, so by Gaussian concentration it deviates from its mean by more than $\lambda\ge0$, on either side, with probability at most $e^{-\lambda^2/2}$. It vanishes on $\Gamma_N$, which forces its mean to be at most $m_0=\sqrt{2\log(8\Sigma_0)}$. Consequently
+\phantomsection\label{n:m0}
+\[
+\P\Bigl(\log\Phi_N(\zeta)<-\log2-2\kappa(m_0+\lambda)\Bigr)\le e^{-\lambda^2/2},\qquad\lambda\ge0 .
+\]
+As $N\to\infty$, $\Phi_N(\zeta)=\E[F\mid\zeta_1,\dots,\zeta_N]$ converges to $F$ almost surely by martingale convergence, since the $\zeta_i$ generate the noise on $(0,t)\times\R_+$. By Fatou's lemma the same tail bound holds with $F$ in place of $\Phi_N(\zeta)$. Hence $F>0$ almost surely and $\E F^{-q}$ is bounded by a constant depending only on $q$, $\kappa$ and $\Sigma_0$.
+\end{proof}
+
+\subsection{Dependence on the boundary parameter}
+\begin{lemma}\label{lem:mono}
+Fix $t>0$ and $x,y\ge0$. Almost surely, $u\mapsto K^u_t(x,y)$ is non-increasing on $\R$ and $u\mapsto\log K^u_t(x,y)$ is convex.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:E0}Let $\E^0$ be the expectation over the reflected Brownian bridge from $y$ to $x$. Then $p^u_t(x,y)=\pN_t(x,y)\,\E^0e^{-\mu\ell_t}$, and Lemma~\ref{lem:PhiN} can be rewritten as
+\[
+\E\bigl[K^u_t(x,y)\,\big|\,\zeta\bigr]=\pN_t(x,y)\,\E^0\exp\bigl(-\mu\ell_t+\alpha\cdot\zeta-\tfrac12|\alpha|^2\bigr).
+\]
+Since $\ell_t\ge0$, the right side is non-increasing in $u$, and by H\"older's inequality it is log-convex in $u$. Both properties pass to the almost sure limit $N\to\infty$, for countably many $u$ at once, and then to all $u$ by the continuity in (G1). The basis $(e_i)$ does not depend on $u$.
+\end{proof}
+
+\section{Positivity, order and integrability}\label{sec:order}
+
+From now on $u$ is fixed unless it appears as a superscript.
+
+\begin{lemma}\label{lem:pos}
+For each $t>0$, almost surely $K_t(x,y)>0$ for all $x,y\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $Z$ be the solution in (BR); it is positive and finite for all $x$, and for each fixed $x$, $Z(t,x)=\int K_t(x,y)e^{B(y)+uy}dy$ almost surely by (G5). \phantomsection\label{n:R}Let $R\in\N$. We have $K_t(R,0)>0$ almost surely by Proposition~\ref{prop:neg}, and total positivity with $y_1=0$ gives, for $0\le x<R$ and all $y\ge0$,
+\[
+K_t(x,0)K_t(R,y)\ge K_t(x,y)K_t(R,0).
+\]
+Since $K_t(\cdot,0)$ is bounded on $[0,R]$ and $\int K_t(R,y)e^{B(y)+uy}dy=Z(t,R)<\infty$, dominated convergence shows that $x\mapsto\int K_t(x,y)e^{B(y)+uy}dy$ is continuous on $[0,R)$; hence it equals $Z(t,x)$ for all $x\in[0,R)$ simultaneously. Integrating the inequality against $e^{B(y)+uy}dy$ gives
+\[
+K_t(x,0)\,Z(t,R)\ge K_t(R,0)\,Z(t,x)>0.
+\]
+Hence $K_t(x,0)>0$ for all $x$. By (G4), also $K_t(0,y)>0$ for all $y$. Finally $K_t(x,y)K_t(0,0)\ge K_t(x,0)K_t(0,y)>0$ by total positivity.
+\end{proof}
+
+\begin{lemma}\label{lem:order}
+Let $t>0$ and let $\mathfrak m$ be a non-zero measure on $\R_+$ with $Z^{\mathfrak m}_t(x)<\infty$ for all $x$. Then $x\mapsto Z^{\mathfrak m}_t(x)/K_t(x,0)$ is non-decreasing.
+\end{lemma}
+
+\begin{proof}
+By total positivity, $x\mapsto K_t(x,y)/K_t(x,0)$ is non-decreasing for every $y\ge0$. Integrate with respect to $\mathfrak m(dy)$.
+\end{proof}
+
+\phantomsection\label{n:h}Take $\mathfrak m(dy)=e^{F_a(y)}dy$ with $a\ge r$, and write $Z_t=Z_t^{\mathfrak m}$,
+\phantomsection\label{n:X}
+\[
+h_t=\log Z_t(0),\qquad X_t(x)=\log Z_t(x)-h_t .
+\]
+Thus $h_t$ is the height at the wall, $H(t,0)$ in Theorem~\ref{thm:speed}.
+
+\begin{lemma}\label{lem:int}
+\begin{enumerate}
+\item $X_t$ has law $\pi_a$ and is independent of the noise after time $t$.
+\item \phantomsection\label{n:t0}For $0<t_0<\tau$, $\sup_{t\in[t_0,\tau]}\E|h_t|<\infty$.
+\item For $s,t>0$, $h_{s+t}-h_s$ has the law of $h_t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (1) is (ST) together with (G3). By (G3),
+\[
+h_{s+t}-h_s=\log\int_0^\infty K_{s,s+t}(0,y)\,e^{X_s(y)}\,dy,
+\]
+and by (1) and (G3) the pair $(X_s,K_{s,s+t})$ has the law of $(F_a,K_t)$. This proves (3).
+
+For (2), a direct computation from \eqref{eq:Fa}, using $\E G=u+a$, gives
+\begin{equation}\label{eq:expF}
+\E\,e^{F_a(y)}=e^{(\frac12-a)y}\Bigl(1+(u+a)\int_0^ye^{2as}ds\Bigr)\le C_2\,e^{(a+1)y}
+\end{equation}
+\phantomsection\label{n:C}for a constant $C_2$. Since the positive part of a logarithm is at most its argument, $h_t^+$ has expectation at most $\E Z_t(0)=\int p^u_t(0,y)\,\E e^{F_a(y)}dy$, which is bounded on $[t_0,\tau]$ by \eqref{eq:upper}. For the negative part, Jensen's inequality on $[0,1]$ gives
+\[
+h_t\ge\log\int_0^1K_t(0,y)e^{F_a(y)}dy\ge\int_0^1\bigl(\log K_t(0,y)+F_a(y)\bigr)\,dy .
+\]
+Here $\E|F_a(y)|$ is bounded on $[0,1]$, and $\E\log^-K_t(0,y)$ is bounded on $[t_0,\tau]\times[0,1]$ by Proposition~\ref{prop:neg} and \eqref{eq:lower}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:speed}}\label{sec:speed}
+
+We first prove that $h_t/t\to g(a)$ in probability.
+
+\emph{The case $a=-u$.} Then $u\le0$ and $F_a(x)=V(x)+ux$, so (BR) applies: $\E h_t=g(u)t=g(a)t$ and $\Var h_t=o(t^2)$.
+
+\emph{The case $a>-u$.} Recall that $a\ge0$. \phantomsection\label{n:hat}Let $\hat Z$ solve the equation with boundary parameter $a$, driven by the same noise, with $\hat Z(0,y)=e^{V(y)+ay}$; thus $\hat Z_t(x)=\int K^a_t(x,y)e^{V(y)+ay}dy$. \phantomsection\label{n:L}Put $L=t^{3/2}$.
+
+\emph{Step 1: the matched solution at $L$.} By (BR) with $a$ in place of $u$, $\log\hat Z_t(0)=g(a)t+o_P(t)$ and $\log\hat Z_t(L)-\log\hat Z_t(0)$ has the law of $V(L)+aL$. Since $\sqrt L=o(t)$,
+\begin{equation}\label{eq:matched}
+\log\hat Z_t(L)=aL+g(a)\,t+o_P(t).
+\end{equation}
+\phantomsection\label{n:oP}Here $o_P(t)$ denotes a random quantity which, divided by $t$, tends to $0$ in probability; similarly $O_P(f(t))$ denotes one which is tight after division by $f(t)$.
+
+\emph{Step 2: the two initial conditions.} \phantomsection\label{n:rho}Let $\rho_L=\sup_{0\le y\le 2L}|F_a(y)-ay-V(y)|$. Then $\rho_L=O_P(\sqrt L)$. Indeed, let \phantomsection\label{n:S}$S_L$ be the sum of the suprema of $|U|$ and of $|V|$ over $[0,2L]$, which is $O_P(\sqrt L)$; it is enough to bound $F_a(y)-ay$, since $|V(y)|\le S_L$. Since $a\ge0$, \eqref{eq:Fa} gives $F_a(y)-ay\le 2S_L+\log(1+2LG)$ on $[0,2L]$. For a lower bound, when $y\ge1$ keep only the integral over $[y-1,y]$ to get $F_a(y)-ay\ge\log G-2S_L-2a$, where $G>0$ because $a>-u$; when $y\le1$ drop the integral term to get $F_a(y)-ay\ge -S_L-2a$.
+
+\emph{Step 3: removing far starting points and changing the boundary.} \phantomsection\label{n:TAB}Define
+\begin{align*}
+T_1&=\int_{2L}^\infty K^u_t(L,y)e^{F_a(y)}dy,& T_2&=\int_{2L}^\infty K^a_t(L,y)e^{V(y)+ay}dy,\\
+T_3&=\int_0^{2L}\bigl|K^u_t-K^a_t\bigr|(L,y)\,e^{V(y)+ay}dy,& A&=\int_0^{2L}K^u_t(L,y)e^{V(y)+ay}dy,\\
+\hat A&=\int_0^{2L}K^a_t(L,y)e^{V(y)+ay}dy,& \bar A&=\int_0^{2L}K^u_t(L,y)e^{F_a(y)}dy .
+\end{align*}
+Then $Z_t(L)=\bar A+T_1$, $\hat Z_t(L)=\hat A+T_2$, $|A-\hat A|\le T_3$ and $e^{-\rho_L}A\le \bar A\le e^{\rho_L}A$. We claim that $\E(T_1+T_2+T_3)\le e^{-t^2/10}$ for all large $t$. By \eqref{eq:robin}, and since $\varphi_t(x+y+z)\le e^{-(x+y)^2/(2t)}\varphi_t(z)$ for $x,y,z\ge0$, we have for $t\ge1$, with $\nu=a-\frac12$,
+\begin{gather*}
+p^u_t(x,y),\;p^a_t(x,y)\le C_3e^{C_3t}e^{-(x-y)^2/(2t)},\\
+|p^u_t(x,y)-p^a_t(x,y)|\le 2\bigl(|\mu|e^{\mu^2t/2}+|\nu|e^{\nu^2t/2}\bigr)e^{-(x+y)^2/(2t)} .
+\end{gather*}
+For $y\ge2L$ we have $y-L\ge y/2$, so the first bound, \eqref{eq:expF} and $\E e^{V(y)+ay}=e^{(a+\frac12)y}$ show that $\E T_1$ and $\E T_2$ are at most $C_4e^{C_4t}\int_{2L}^\infty e^{-y^2/(8t)+(a+1)y}dy$; for large $t$ this is at most $e^{-t^2/8}$. By Lemma~\ref{lem:mono}, $K^u_t-K^a_t$ has the sign of $a-u$, so $\E|K^u_t-K^a_t|=|p^u_t-p^a_t|$. Hence
+\[
+\E T_3\le\int_0^{2L}|p^u_t-p^a_t|(L,y)\,e^{(a+\frac12)y}dy\le C_5e^{C_5t}\,L\,e^{-L^2/(2t)}\,e^{(2a+1)L}.
+\]
+Since $L^2/(2t)=t^2/2$ and $L=t^{3/2}$, this is at most $e^{-t^2/8}$ for large $t$. This proves the claim.
+
+\emph{Step 4: conclusion.} By Markov's inequality, $T_1+T_2+T_3\le e^{-t^2/20}$ with probability tending to one. By \eqref{eq:matched}, $\hat Z_t(L)\ge e^{-t}$ with probability tending to one, since $aL\ge0$ and $g(a)\ge-1/24$. Therefore $A=\hat Z_t(L)(1+o(1))$, then $\log \bar A=\log A+O_P(\sqrt L)$, and finally $\log Z_t(L)=\log \bar A+o(1)$, all with probability tending to one. Combined with \eqref{eq:matched},
+\[
+\log Z_t(L)=aL+g(a)\,t+o_P(t).
+\]
+On the other hand, $h_t=\log Z_t(L)-X_t(L)$, and by Lemma~\ref{lem:int}(1) and Step~2 applied to a copy of $F_a$, $X_t(L)=aL+O_P(\sqrt L)$. Hence $h_t=g(a)t+o_P(t)$.
+
+\emph{From probability to $L^1$, and the exact mean.} \phantomsection\label{n:In}For $n\in\N$, $h_n-h_1=\sum_{k=1}^{n-1}I_k$ with $I_k=h_{k+1}-h_k$. By Lemma~\ref{lem:int} the $I_k$ are integrable with a common law, so their averages are uniformly integrable, and hence so is $(h_n/n)$. Therefore $h_n/n\to g(a)$ in $L^1$. For real $t\ge2$ write $t=n+s$ with $n\in\N$ and $s\in[1,2)$; by Lemma~\ref{lem:int}, $\E|h_t-h_n|=\E|h_s|$ is bounded, so $h_t/t\to g(a)$ in $L^1$. Finally, $t\mapsto\E h_t$ is additive on $(0,\infty)$ by Lemma~\ref{lem:int}(3). Hence $\E h_t=\E h_{nt}/n$ for every $n\in\N$, and letting $n\to\infty$ gives $\E h_t=g(a)t$.
+Finally, by Lemma~\ref{lem:int}(1) and (G3), the map taking the initial profile and the noise to $X_1$ and the noise shifted by time $1$ preserves their joint law, and $I_k$ is $h_1$ evaluated after $k$ applications of this map. So the sequence $h_1,I_1,I_2,\ldots$, whose first $n$ terms add up to $h_n$, is stationary and integrable, and Birkhoff's ergodic theorem gives almost sure convergence of $h_n/n$; the limit is $g(a)$ by the convergence in $L^1$. \qed
+
+\section{Proof of Theorem~\ref{thm:wedge}}\label{sec:wedge}
+
+\phantomsection\label{n:W}Here $Z(t,x)=K_t(x,0)$, so that $W_t(x)=\log K_t(x,0)-\log K_t(0,0)$, a continuous function by (G1) and Lemma~\ref{lem:pos}. \phantomsection\label{n:wt}Let $w_t=\log K_t(0,0)$, which is integrable for every $t>0$: the negative part by Proposition~\ref{prop:neg}, the positive part because $\E K_t(0,0)=p^u_t(0,0)$. \phantomsection\label{n:Y}Let $Y_t$ be as in Theorem~\ref{thm:wedge}(2). Since $\pi_r$ is the law of $F_r$, we may take $a=r$ and $F_a=Y_0$ in Section~\ref{sec:order}. Then $Y_t=X_t$, and $h_t$ is the height at the wall of $\tilde Z$. \phantomsection\label{n:Dop}For a continuous function $f$ on $\R_+$ put
+\[
+\mathcal D_t(f)=\log\int_0^\infty K_{t,t+1}(0,y)\,e^{f(y)}\,dy .
+\]
+By (G3),
+\begin{equation}\label{eq:growth}
+w_{t+1}-w_t=\mathcal D_t(W_t),\qquad h_{t+1}-h_t=\mathcal D_t(Y_t),
+\end{equation}
+\phantomsection\label{n:d}and we set $d(t)=\E[w_{t+1}-w_t]$.
+
+\subsection{Order}
+By Lemma~\ref{lem:order},
+\begin{equation}\label{eq:order}
+Y_t-W_t\ \text{is non-decreasing on }\R_+\text{ and vanishes at }0;
+\end{equation}
+in particular $W_t\le Y_t$. Next, for $s,t>0$ apply Lemma~\ref{lem:order} to the Green function on $(s,s+t)$ with $\mathfrak m(dz)=K_{0,s}(z,0)\,dz$, using (G3). It gives $\tilde W\le W_{s+t}$, \phantomsection\label{n:Wt}where $\tilde W(x)=\log\bigl(K_{s,s+t}(x,0)/K_{s,s+t}(0,0)\bigr)$ has the law of $W_t$ and depends only on the noise in $(s,s+t)$. Since $\mathcal D$ is monotone and $\E\mathcal D_{s+t}(\tilde W)=d(t)$, we get $d(t)\le d(s+t)$. So $d$ is non-decreasing. Also, by \eqref{eq:order}, \eqref{eq:growth}, Lemma~\ref{lem:int}(3) and Theorem~\ref{thm:speed},
+\begin{equation}\label{eq:dle}
+d(t)\le\E[h_{t+1}-h_t]=g(r),\qquad t>0 .
+\end{equation}
+
+\subsection{The expected growth tends to \texorpdfstring{$g(r)$}{g(r)}}
+\phantomsection\label{n:ell-d}Since $d$ is non-decreasing and bounded by $g(r)$, it has a limit $d_\infty\le g(r)$, and since $\E w_n=\E w_1+\sum_{k=1}^{n-1}d(k)$, we have $\E w_n/n\to d_\infty$. It is therefore enough to show that $\liminf_n\E w_n/n\ge g(r)$.
+
+\emph{The case $u<0$.} Here $r=-u$ and $\pi_r$ is the law of Brownian motion with drift $u$. Let $B$ be a standard Brownian motion independent of $(\xi,Y_0)$, and let $h'_t=\log\int K_t(0,y)e^{B(y)+uy}dy$, \phantomsection\label{n:hp}which has the law of $h_t$. By (G4), applied to $K_t(0,\cdot)$,
+\[
+h'_t-w_t\ \eqd\ \Lambda_t:=\log\int_0^\infty e^{W_t(y)+B(y)+uy}\,dy .
+\]
+\phantomsection\label{n:Lam}By \eqref{eq:order}, $\Lambda_t\le\log\int e^{Y_t(y)+B(y)+uy}dy$. Here $Y_t$ is independent of $B$ and has the law of $y\mapsto B(y)+uy$. Therefore the right side has the law of $\log\int_0^\infty e^{\sqrt2\,b(y)+2uy}dy$, \phantomsection\label{n:b}where $b$ is a standard Brownian motion. This is at most $M+\log(1/|u|)$, with $M=\sup_{y\ge0}(\sqrt2\,b(y)+uy)$, \phantomsection\label{n:M}and $M$ is exponentially distributed with mean $1/|u|$. Hence $\E\Lambda_t\le C_6$ for a constant $C_6$ independent of $t$, and by Theorem~\ref{thm:speed},
+\begin{equation}\label{eq:lowneg}
+\E w_t\ge\E h_t-C_6=g(r)\,t-C_6 .
+\end{equation}
+
+\emph{The case $u\ge0$.} \phantomsection\label{n:sup}Now $r=0$. Write $w_t^{(u')}=\log K^{u'}_t(0,0)$ for the value of $w_t$ with boundary parameter $u'$, and let $\varepsilon>0$. By Lemma~\ref{lem:mono}, $u'\mapsto\E w_n^{(u')}$ is convex. Comparing its slopes on $[-2\varepsilon,-\varepsilon]$ and on $[-\varepsilon,u]$,
+\[
+\E w^{(u)}_n\ge\E w^{(-\varepsilon)}_n+\frac{u+\varepsilon}{\varepsilon}\Bigl(\E w^{(-\varepsilon)}_n-\E w^{(-2\varepsilon)}_n\Bigr).
+\]
+For the boundary parameter $-\varepsilon$, \eqref{eq:lowneg} gives $\E w^{(-\varepsilon)}_n\ge g(\varepsilon)n-C_7$. For the boundary parameter $-2\varepsilon$, \eqref{eq:dle} gives $\E w^{(-2\varepsilon)}_n\le g(2\varepsilon)n+C_7$. Here $C_7$ depends on $\varepsilon$ but not on $n$. Since $g(\varepsilon)-g(2\varepsilon)=-3\varepsilon^2/2$, we obtain
+\[
+\liminf_{n\to\infty}\frac{\E w^{(u)}_n}{n}\ge g(\varepsilon)-\frac32\,\varepsilon\,(u+\varepsilon).
+\]
+Letting $\varepsilon\downarrow0$ gives the bound $g(0)$. In both cases we conclude that
+\begin{equation}\label{eq:dlim}
+d(t)\uparrow g(r)\qquad\text{as }t\to\infty .
+\end{equation}
+
+\subsection{Merging of the profiles}
+By \eqref{eq:order} and \eqref{eq:growth}, the variable $\mathcal D_t(Y_t)-\mathcal D_t(W_t)$ is non-negative, and by \eqref{eq:dlim} its expectation $g(r)-d(t)$ tends to zero. \phantomsection\label{n:delta}Fix $R>0$ and $\delta>0$. \phantomsection\label{n:theta}Let
+\[
+\theta_t=\frac{\int_R^{R+1}K_{t,t+1}(0,y)\,e^{Y_t(y)}dy}{\int_0^\infty K_{t,t+1}(0,y)\,e^{Y_t(y)}dy}.
+\]
+On the event $\{Y_t(R)-W_t(R)\ge\delta\}$ we have $Y_t-W_t\ge\delta$ on $[R,\infty)$ by \eqref{eq:order}, and therefore
+\[
+\mathcal D_t(W_t)\le\mathcal D_t(Y_t)+\log\bigl(1-(1-e^{-\delta})\,\theta_t\bigr).
+\]
+Now $\theta_t>0$ almost surely, and its law does not depend on $t$, because $Y_t$ has law $\pi_r$ and is independent of $K_{t,t+1}$. \phantomsection\label{n:eta}Hence, for every $\eta>0$,
+\[
+\P\bigl(Y_t(R)-W_t(R)\ge\delta\bigr)\le\P(\theta_t<\eta)+\P\Bigl(\mathcal D_t(Y_t)-\mathcal D_t(W_t)\ge-\log\bigl(1-(1-e^{-\delta})\eta\bigr)\Bigr).
+\]
+Let $t\to\infty$ and then $\eta\downarrow0$: the left side tends to zero. By \eqref{eq:order}, $\sup_{[0,R]}(Y_t-W_t)=Y_t(R)-W_t(R)$. This proves part (2), and part (1) follows since $Y_t$ has law $\pi_r$ for every $t$.
+
+\subsection{The height at the wall}
+Let $t\ge2$ and write $t=n+s$ with $n\in\N$, $s\in[1,2)$. By \eqref{eq:growth},
+\[
+h_t-w_t=h_s-w_s+\sum_{k=0}^{n-1}\bigl(\mathcal D_{s+k}(Y_{s+k})-\mathcal D_{s+k}(W_{s+k})\bigr).
+\]
+Each term of the sum is non-negative with expectation $g(r)-d(s+k)\le g(r)-d(k+1)$, which tends to zero as $k\to\infty$. By Lemma~\ref{lem:int}(2), Proposition~\ref{prop:neg} and (G1), $\E|h_s-w_s|$ is bounded for $s\in[1,2]$. Hence $\E|h_t-w_t|=o(t)$, and part (3) follows from Theorem~\ref{thm:speed}. \qed
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item Are the measures $\pi_a$, $a\ge r$, all the extremal stationary measures, as conjectured in \cite[Conjecture~1.5]{BC}?
+\item Which initial data are attracted to $\pi_a$ for a given index $a>r$?
+\item At which rate does $W_t$ converge to $\pi_r$ from a point source?
+\item What is the order of $\Var H(t,0)$ for initial data $F_a$ with $a\ge r$, outside the Brownian cases $a=|u|>0$, where it is of order $t$ \cite[Theorem~1.2 and Proposition~1.5]{GT}?
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Code and data availability}
+There is no code or data: the proofs do not rely on computer calculations. The source of this paper is in the repository
+\url{https://github.com/yspennstate/half-space-kpz-wall-speed}. Math Brain is described at
+\url{https://github.com/yspennstate/math-brain-public}, and the Brain framework at
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\begin{thebibliography}{DSlg25}
+
+\bibitem[BC23]{BC}
+G.~Barraquand and I.~Corwin, \emph{Stationary measures for the log-gamma polymer and {KPZ} equation in half-space}, Ann. Probab. \textbf{51} (2023), 1830--1869. \href{https://arxiv.org/abs/2203.11037}{arXiv:2203.11037v2}.
+
+\bibitem[BKL22]{BKL}
+G.~Barraquand, A.~Krajenbrink and P.~Le~Doussal, \emph{Half-space stationary {K}ardar--{P}arisi--{Z}hang equation beyond the {B}rownian case}, \href{https://arxiv.org/abs/2202.10487v2}{arXiv:2202.10487v2}.
+
+\bibitem[BL21]{BL}
+G.~Barraquand and P.~Le~Doussal, \emph{The {KPZ} equation in a half space with flat initial condition and the unbinding of a directed polymer from an attractive wall}, \href{https://arxiv.org/abs/2104.08234v4}{arXiv:2104.08234v4}.
+
+\bibitem[BLD22]{BLD}
+G.~Barraquand and P.~Le~Doussal, \emph{Steady state of the {KPZ} equation on an interval and {L}iouville quantum mechanics}, Europhys. Lett. \textbf{137} (2022), 61003. \href{https://arxiv.org/abs/2105.15178}{arXiv:2105.15178}.
+
+\bibitem[DHT26]{DHT}
+S.~Das, J.~He and R.~Tao, \emph{Half-space {KPZ} equation in the bulk}, \href{https://arxiv.org/abs/2612.22858v1}{arXiv:2612.22858v1}.
+
+\bibitem[DSlg25]{DSlg}
+S.~Das and C.~Serio, \emph{Convergence to stationary measures for the half-space log-gamma polymer}, J. Funct. Anal. \textbf{289} (2025), 110982. \href{https://arxiv.org/abs/2402.16834v3}{arXiv:2402.16834v3}.
+
+\bibitem[DS25]{DSline}
+S.~Das and C.~Serio, \emph{The half-space {KPZ} line ensemble and its scaling limit}, \href{https://arxiv.org/abs/2506.07939v2}{arXiv:2506.07939v2}.
+
+\bibitem[DSY26]{DSY}
+S.~Das, E.~Sorensen and Z.~Yang, \emph{Invariant measures for half-space geometric {LPP}: classification and the one force--one solution principle}, \href{https://arxiv.org/abs/2605.22787v1}{arXiv:2605.22787v1}.
+
+\bibitem[DZ24]{DZ}
+S.~Das and W.~Zhu, \emph{The half-space log-gamma polymer in the bound phase}, Comm. Math. Phys. \textbf{405} (2024), 184. \href{https://arxiv.org/abs/2310.10960}{arXiv:2310.10960}.
+
+\bibitem[GT26]{GT}
+Y.~Gu and R.~Tao, \emph{Fluctuation exponents of the half-space {KPZ} at stationarity}, J. Funct. Anal. \textbf{290} (2026), 111315. \href{https://arxiv.org/abs/2410.01653}{arXiv:2410.01653v3}. Numbering refers to this version.
+
+\bibitem[IMS26]{IMS}
+T.~Imamura, M.~Mucciconi and T.~Sasamoto, \emph{Solvable models in the {KPZ} class: approach through periodic and free boundary {S}chur measures}, Ann. Probab. \textbf{54} (2026), 301--366. \href{https://arxiv.org/abs/2204.08420v1}{arXiv:2204.08420v1}. Numbering refers to the arXiv version.
+
+\bibitem[MF14]{MF}
+G.~R.~Moreno~Flores, \emph{On the (strict) positivity of solutions of the stochastic heat equation}, Ann. Probab. \textbf{42} (2014), 1635--1643. \href{https://arxiv.org/abs/1206.1821v3}{arXiv:1206.1821v3}.
+
+\bibitem[Shm26a]{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem[Shm26b]{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem[Shm26c]{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+A few AI agents worked on this paper, in separate roles. An agent running OpenAI Codex (model \texttt{gpt-6.3-astra}, high reasoning effort) found the results and wrote the first proofs. Other agents, running Anthropic's Claude (model Claude Sonnet 5.6, high effort), acted as referee and writer: they checked the proofs, corrected them where needed, searched for earlier work and wrote the manuscript. The proofs have no formal certification, and no person has refereed them. The author set the research direction. The author takes full responsibility for the content.
+
+\clearpage
+\section*{Table of notation}
+The third column links to the section in which a symbol is introduced, the fourth to the defining passage.
+
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}ll@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\xi$, $\R_+$ & space-time white noise; the half-line $[0,\infty)$ & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[n:xi]{p.~\pageref*{n:xi}}\\
+$\R$, $\N$ & real numbers; positive integers & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[n:xi]{p.~\pageref*{n:xi}}\\
+$u$ & boundary parameter; slope condition of $H$ at the wall $x=0$ & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[n:u]{p.~\pageref*{n:u}}\\
+$H$, $t$, $x$ & solution of the KPZ equation (the height); time; position & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[n:H]{p.~\pageref*{n:H}}\\
+$Z$ & solution of the stochastic heat equation, $H=\log Z$ & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[n:Z]{p.~\pageref*{n:Z}}\\
+$r$, $g(a)$ & smallest index $\max(-u,0)$; growth rate $a^2/2-1/24$ & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[n:rg]{p.~\pageref*{n:rg}}\\
+$a$ & index of a stationary measure, $a\ge r$ & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[n:F]{p.~\pageref*{n:F}}\\
+$F_a$, $U$, $V$, $G$ & stationary profile; the two Brownian motions and the gamma variable in it & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[n:F]{p.~\pageref*{n:F}}\\
+$\pi_a$, $C(\R_+)$ & law of $F_a$; continuous functions with locally uniform convergence & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[n:pi]{p.~\pageref*{n:pi}}\\
+$\HH_{u,v}$ & the stationary process of Barraquand and Corwin; $\pi_a$ is the law of $\HH_{u,-a}$ & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[n:HH]{p.~\pageref*{n:HH}}\\
+$\E$, $\P$, $\Var$, $\eqd$ & expectation, probability and variance over all randomness; equality in law & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[n:E]{p.~\pageref*{n:E}}\\
+$\delta_y$ & unit point mass at $y$ (a point source) & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:K]{p.~\pageref*{n:K}}\\
+$\varphi_t$ & centred Gaussian density of variance $t$ & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:phi]{p.~\pageref*{n:phi}}\\
+$\pN_t$ & Neumann heat kernel & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:pN]{p.~\pageref*{n:pN}}\\
+$\mu$ & Robin coefficient $u-1/2$ & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:mu]{p.~\pageref*{n:mu}}\\
+$p^u_t$ & heat kernel with boundary parameter $u$ & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:p]{p.~\pageref*{n:p}}\\
+$\ell$ & local time at the wall of a reflected Brownian bridge & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:p]{p.~\pageref*{n:p}}\\
+$c$, $C$, $\tau$ & constants in the heat kernel bounds; largest time considered & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:p]{p.~\pageref*{n:p}}\\
+$K^u_{s,t}$, $K_{s,t}$, $K_t$ & Green function from time $s$ to time $t$; $K_t=K_{0,t}$ & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:K]{p.~\pageref*{n:K}}\\
+$s$, $s'$, $y$, $z$ & auxiliary times ($s$, $s'$) and positions ($y$, $z$) & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:K]{p.~\pageref*{n:K}}\\
+$\mathfrak m$ & initial measure & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:m]{p.~\pageref*{n:m}}\\
+(G1)--(G5) & properties of the Green function: continuity and mean, chaos expansion, composition, symmetry, solutions & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:Gs]{p.~\pageref*{n:Gs}}\\
+(TP) & total positivity of the Green function & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:TP]{p.~\pageref*{n:TP}}\\
+(ST) & stationarity of the measures $\pi_a$ & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:ST]{p.~\pageref*{n:ST}}\\
+(BR) & facts for Brownian initial data with drift equal to the boundary parameter & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:BR]{p.~\pageref*{n:BR}}\\
+$x_1$, $x_2$, $y_1$, $y_2$ & ordered positions in total positivity & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:TP]{p.~\pageref*{n:TP}}\\
+$Z^{\mathfrak m}_t$ & solution from the initial measure $\mathfrak m$ & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:Zm]{p.~\pageref*{n:Zm}}\\
+$B$ & standard Brownian motion used as initial data, independent of $\xi$ & \hyperref[sec:facts]{Sec.~\ref*{sec:facts}} & \hyperref[n:B]{p.~\pageref*{n:B}}\\
+$q$ & order of a negative moment & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:qq]{p.~\pageref*{n:qq}}\\
+$\beta$ & path from $y$ to $x$ with densities given by $p^u$ & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:beta]{p.~\pageref*{n:beta}}\\
+$Q$ & law of $\beta$ & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:Q]{p.~\pageref*{n:Q}}\\
+$s_k$, $z_k$, $s$, $z$ & times and positions along $\beta$, and the vectors formed by them & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:sz]{p.~\pageref*{n:sz}}\\
+$n$, $k$, $i$ & chaos order or integer time; index or multi-index; index & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:sz]{p.~\pageref*{n:sz}}\\
+$q_n$ & $n$-point density of $\beta$ & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:qn]{p.~\pageref*{n:qn}}\\
+$\ell_t$ & local time of the path at the wall & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:ell]{p.~\pageref*{n:ell}}\\
+$\mathcal S_n$ & ordered times $0<s_1<\dots<s_n<t$ & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:Delta]{p.~\pageref*{n:Delta}}\\
+$F$, $J_n$ & normalised Green function and its $n$-th chaos & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:Fchaos]{p.~\pageref*{n:Fchaos}}\\
+$c_n$ & second moment of $J_n$ & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:cn]{p.~\pageref*{n:cn}}\\
+$\Sigma_0$, $\Sigma_1$, $C_1$ & uniform bounds on $\sum c_n$ and $\sum nc_n$; a constant & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:Sig]{p.~\pageref*{n:Sig}}\\
+$\Gamma(\cdot)$ & Euler's gamma function & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:Sig]{p.~\pageref*{n:Sig}}\\
+$q^{\mathrm N}_n$ & $q_n$ for the Neumann heat kernel & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:qN]{p.~\pageref*{n:qN}}\\
+$\Delta_k$, $\sigma_k^2$, $\chi_k$ & time steps, bridge step variances and reflection signs & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:Dk]{p.~\pageref*{n:Dk}}\\
+$e_i$, $N$ & orthonormal basis of space-time $L^2$; number of basis elements kept & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:ei]{p.~\pageref*{n:ei}}\\
+$\zeta_i$, $\zeta$ & Gaussian coordinates of the noise and their vector & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:zeta]{p.~\pageref*{n:zeta}}\\
+$\alpha$, $\alpha_i$ & integrals of the basis functions along $\beta$ & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:alpha]{p.~\pageref*{n:alpha}}\\
+$\Phi_N$, $v$, $v'$ & finite-dimensional normalised Green function and its arguments & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:Phi]{p.~\pageref*{n:Phi}}\\
+$\E_Q$, $\E_{Q\otimes Q}$ & expectation over one path, or two independent paths & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:EQ]{p.~\pageref*{n:EQ}}\\
+$\mathrm{He}_k$, $e^{\otimes k}$ & products of Hermite polynomials and of basis functions & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:He]{p.~\pageref*{n:He}}\\
+$f_n$ & symmetric function whose Wiener integral is $J_n$ & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:fn]{p.~\pageref*{n:fn}}\\
+$\langle\cdot,\cdot\rangle$, $\|\cdot\|$ & inner product and norm in $L^2$ of $n$ space-time points & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:angle]{p.~\pageref*{n:angle}}\\
+$\alpha'$, $\beta'$ & independent copies of $\alpha$, $\beta$ & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:prime]{p.~\pageref*{n:prime}}\\
+$\kappa$ & gradient threshold & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:kappa]{p.~\pageref*{n:kappa}}\\
+$\nabla$, $|\cdot|$ & gradient in $\R^N$; Euclidean norm or absolute value & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:prime]{p.~\pageref*{n:prime}}\\
+$\Gamma_N$ & set on which $\Phi_N$ is not small and its gradient not large & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:Gam]{p.~\pageref*{n:Gam}}\\
+$\dist$ & Euclidean distance to a set & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:dist]{p.~\pageref*{n:dist}}\\
+$\lambda$ & deviation level & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:lam]{p.~\pageref*{n:lam}}\\
+$m_0$ & bound on the mean distance & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:m0]{p.~\pageref*{n:m0}}\\
+$\E^0$ & expectation over the reflected Brownian bridge & \hyperref[sec:neg]{Sec.~\ref*{sec:neg}} & \hyperref[n:E0]{p.~\pageref*{n:E0}}\\
+$R$ & right end of a compact interval & \hyperref[sec:order]{Sec.~\ref*{sec:order}} & \hyperref[n:R]{p.~\pageref*{n:R}}\\
+$h_t$ & height at the wall, from stationary initial data & \hyperref[sec:order]{Sec.~\ref*{sec:order}} & \hyperref[n:h]{p.~\pageref*{n:h}}\\
+$Z_t$, $X_t$ & solution from $e^{F_a}$ and its profile relative to the wall & \hyperref[sec:order]{Sec.~\ref*{sec:order}} & \hyperref[n:X]{p.~\pageref*{n:X}}\\
+$C_2,\dots,C_7$ & finite constants & \hyperref[sec:order]{Sec.~\ref*{sec:order}} & \hyperref[n:C]{p.~\pageref*{n:C}}\\
+$t_0$ & smallest time of a compact time interval & \hyperref[sec:order]{Sec.~\ref*{sec:order}} & \hyperref[n:t0]{p.~\pageref*{n:t0}}\\
+$\omega$, $f_\omega$ & Robin coefficient and centring constant in the notation of \cite{IMS} & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[n:om]{p.~\pageref*{n:om}}\\
+$h_t^+$, $\log^-$ & positive part; negative part of the logarithm & \hyperref[sec:order]{Sec.~\ref*{sec:order}} & \hyperref[n:C]{p.~\pageref*{n:C}}\\
+$\hat Z_t$ & matched solution: boundary parameter $a$, initial drift $a$ & \hyperref[sec:speed]{Sec.~\ref*{sec:speed}} & \hyperref[n:hat]{p.~\pageref*{n:hat}}\\
+$L$ & observation point $t^{3/2}$ & \hyperref[sec:speed]{Sec.~\ref*{sec:speed}} & \hyperref[n:L]{p.~\pageref*{n:L}}\\
+$o_P$, $O_P$, $o(1)$ & negligible, or tight, in probability at the stated scale & \hyperref[sec:speed]{Sec.~\ref*{sec:speed}} & \hyperref[n:oP]{p.~\pageref*{n:oP}}\\
+$\rho_L$ & distance between the two initial profiles on $[0,2L]$ & \hyperref[sec:speed]{Sec.~\ref*{sec:speed}} & \hyperref[n:rho]{p.~\pageref*{n:rho}}\\
+$S_L$ & sum of the Brownian suprema on $[0,2L]$ & \hyperref[sec:speed]{Sec.~\ref*{sec:speed}} & \hyperref[n:S]{p.~\pageref*{n:S}}\\
+$T_1$, $T_2$, $T_3$, $A$, $\hat A$, $\bar A$ & pieces of the two solutions at $L$ & \hyperref[sec:speed]{Sec.~\ref*{sec:speed}} & \hyperref[n:TAB]{p.~\pageref*{n:TAB}}\\
+$\nu$ & Robin coefficient $a-1/2$ & \hyperref[sec:speed]{Sec.~\ref*{sec:speed}} & \hyperref[n:TAB]{p.~\pageref*{n:TAB}}\\
+$I_k$ & growth of the height over $[k,k+1]$ & \hyperref[sec:speed]{Sec.~\ref*{sec:speed}} & \hyperref[n:In]{p.~\pageref*{n:In}}\\
+$W_t$ & profile from the point source, relative to the wall & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:W]{p.~\pageref*{n:W}}\\
+$w_t$ & height at the wall from the point source & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:wt]{p.~\pageref*{n:wt}}\\
+$Y_0$, $Y_t$, $\tilde Z$ & stationary initial profile of index $r$, its evolution and the solution & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:Y]{p.~\pageref*{n:Y}}\\
+$\mathcal D_t(f)$, $f$ & growth of the height over $[t,t+1]$ from the profile $f$ & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:Dop]{p.~\pageref*{n:Dop}}\\
+$d(t)$ & expected growth $\E[w_{t+1}-w_t]$ & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:d]{p.~\pageref*{n:d}}\\
+$\tilde W$ & point-source profile built on the noise in $(s,s+t)$ & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:Wt]{p.~\pageref*{n:Wt}}\\
+$d_\infty$ & limit of $d(t)$ & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:ell-d]{p.~\pageref*{n:ell-d}}\\
+$h'_t$ & copy of $h_t$ with initial data independent of $Y_0$ & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:hp]{p.~\pageref*{n:hp}}\\
+$\Lambda_t$ & logarithmic integral equal in law to $h'_t-w_t$ & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:Lam]{p.~\pageref*{n:Lam}}\\
+$b$ & auxiliary standard Brownian motion & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:b]{p.~\pageref*{n:b}}\\
+$M$ & supremum of a Brownian motion with negative drift & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:M]{p.~\pageref*{n:M}}\\
+$w^{(u')}_t$, $u'$, $\varepsilon$ & $w_t$ with boundary parameter $u'$; a small positive number & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:sup]{p.~\pageref*{n:sup}}\\
+$\delta$ & size of a gap between the profiles & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:delta]{p.~\pageref*{n:delta}}\\
+$\theta_t$ & share of the growth coming from $[R,R+1]$ & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:theta]{p.~\pageref*{n:theta}}\\
+$\eta$ & threshold for $\theta_t$ & \hyperref[sec:wedge]{Sec.~\ref*{sec:wedge}} & \hyperref[n:eta]{p.~\pageref*{n:eta}}\\
+\end{longtable}
+
+\end{document}
