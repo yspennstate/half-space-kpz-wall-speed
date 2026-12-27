@@ -1,5 +1,7 @@
 # Wall speed and convergence to stationarity for the half-space KPZ equation
 
+[Paper (PDF)](paper.pdf)
+
 Yitzchak Shmalo
 
 ## Abstract
